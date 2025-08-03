@@ -1,0 +1,386 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 26,
+        "title": "OnchainKit으로 프로젝트 인프라 설정",
+        "description": "Base 체인 호환성과 코인베이스 스마트 월렛 지원을 위해 React와 OnchainKit 통합으로 프로젝트 저장소를 초기화합니다.",
+        "details": "Create a new React application using create-react-app or Next.js. Install and configure OnchainKit (latest version) for Base chain integration. OnchainKit provides wallet connection, NFT management, and other Web3 utilities optimized for Coinbase ecosystem. Setup project structure following the architecture outlined in the PRD. Configure CI/CD pipeline using GitHub Actions for automated testing and deployment. Set up development, staging, and production environments on Vercel. Initialize Supabase project for database needs with proper schema design for character and activity data. Configure environment variables for different deployment stages.",
+        "testStrategy": "Verify successful project initialization with npm start or yarn dev. Test wallet connection functionality with Coinbase Wallet and MetaMask. Ensure Base testnet connection is working properly. Validate CI/CD pipeline with a test deployment. Confirm Supabase connection and basic CRUD operations.",
+        "priority": "high",
+        "dependencies": [
+          "52"
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 27,
+        "title": "코인베이스 스마트 월렛 지원 지갑 연결 구현",
+        "description": "코인베이스 스마트 월렛과 MetaMask와 같은 전통적인 월렛을 지원하는 원활한 사용자 경험의 월렛 연결 모듈을 만듭니다.",
+        "details": "Use OnchainKit's ConnectButton component for wallet connection. Implement support for Coinbase Smart Wallet as the primary option, with fallback to MetaMask and other wallets. Create a custom hook (useWallet) to manage wallet state and connection. Store wallet connection state in React context for global access. Implement wallet connection persistence using localStorage. Add proper error handling for connection failures. Create a user-friendly onboarding flow for new users. Implement wallet disconnection functionality. Use Coinbase's CDP SDK (version 1.0.0 or later) for enhanced wallet integration. Ensure mobile wallet connection support via WalletConnect protocol.",
+        "testStrategy": "Test wallet connection with multiple wallet types (Coinbase Wallet, MetaMask, WalletConnect). Verify connection persistence after page refresh. Test error handling by simulating connection failures. Validate mobile wallet connection experience. Ensure wallet address is correctly captured and stored.",
+        "priority": "high",
+        "dependencies": [
+          26
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 28,
+        "title": "캐릭터 데이터 모델 설계 및 구현",
+        "description": "통계, 외형 특성 및 메타데이터 구조를 포함한 캐릭터 NFT의 핵심 데이터 모델을 만듭니다.",
+        "details": "Implement the Character interface as defined in the PRD, with properties for tokenId, owner, stats (defiMastery, nftCollector, governancePower, tradingSkill, socialInfluence, innovationScore), appearance (body, head, clothing, accessories, effects), and metadata (level, totalExp, createdAt, lastUpdated, evolutionHistory). Create database schema in Supabase matching this data model. Implement data validation using Zod or similar validation library. Create TypeScript types/interfaces for all data structures. Design and implement the evolution rules system that determines how stats affect appearance. Create utility functions for character data manipulation. Implement data migration strategy for future model changes. Document the data model thoroughly for team reference.",
+        "testStrategy": "Validate data model with sample character data. Test data validation with valid and invalid inputs. Verify database schema matches the data model. Test evolution rules with different stat combinations. Ensure proper type checking with TypeScript.",
+        "priority": "high",
+        "dependencies": [
+          26
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 29,
+        "title": "SVG 캐릭터 생성 엔진 개발",
+        "description": "캐릭터 데이터와 특성에 기반하여 고유한 캐릭터 시각화를 생성할 수 있는 모듈식 SVG 생성 시스템을 만듭니다.",
+        "details": "Develop a component-based SVG generation system where each character part (body, head, clothing, accessories, effects) is a separate SVG component. Implement a rendering pipeline that combines these components based on character traits and stats. Create base SVG templates for different character levels (1-5 initially). Implement color schemes based on character stats (e.g., DeFi mastery affects aura color). Ensure SVG output is optimized for wallet display (test with MetaMask and Coinbase Wallet). Use SMIL for basic animations that work in wallets. Implement conditional rendering based on character level and achievements. Create utility functions to convert character data to SVG attributes. Ensure generated SVGs are valid and standards-compliant. Implement caching for frequently used SVG components to improve performance.",
+        "testStrategy": "Render SVGs with various character configurations. Verify SVG display in MetaMask and Coinbase Wallet. Test SVG generation performance with batch processing. Validate SVG output against W3C standards. Test conditional rendering with different character levels.",
+        "priority": "high",
+        "dependencies": [
+          28
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 30,
+        "title": "캐릭터 NFT 스마트 컨트랙트 생성",
+        "description": "메타데이터 및 업데이트 기능이 있는 캐릭터 NFT용 ERC-721 스마트 컨트랙트를 개발하고 배포합니다.",
+        "details": "Create an ERC-721 compliant smart contract using OpenZeppelin contracts (version 4.9.0 or later). Implement on-chain metadata storage for character base traits. Add functions for minting new characters and updating existing ones. Implement batch update functionality to save gas costs. Add access control for admin functions. Implement ERC-721Enumerable for easier indexing. Add events for character creation, updates, and evolution. Deploy to Base testnet initially, with plans for mainnet. Implement gas optimization techniques. Add support for royalties using ERC-2981. Integrate with Coinbase Paymaster for gasless transactions. Implement metadata URI generation that points to the character's SVG data. Add contract verification on Basescan.",
+        "testStrategy": "Deploy contract to Base testnet and verify functionality. Test minting, updating, and batch operations. Measure gas costs and optimize. Verify events are emitted correctly. Test access control restrictions. Validate metadata URI generation and resolution. Test integration with Coinbase Paymaster.",
+        "priority": "high",
+        "dependencies": [
+          26,
+          28
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 31,
+        "title": "캐릭터 생성 및 민팅 흐름 구현",
+        "description": "월렛 연결을 기반으로 새로운 캐릭터 NFT를 생성하고 민팅하는 사용자 흐름을 만듭니다.",
+        "details": "Develop a user interface for character creation with wallet connection prompt. Generate initial character traits based on wallet address as a seed. Create a preview of the character before minting. Implement the minting process using the smart contract. Use Coinbase Paymaster to sponsor gas fees for a seamless experience. Show minting progress and confirmation. Store character data in Supabase after successful minting. Implement error handling and retry mechanisms. Create animations for the minting process to enhance user experience. Add analytics tracking for minting events. Implement rate limiting to prevent abuse. Create a welcome tutorial for new users after minting.",
+        "testStrategy": "Test the complete minting flow from wallet connection to NFT confirmation. Verify character data is correctly stored in the database. Test with different wallet types. Validate error handling with simulated failures. Test gas sponsorship with Coinbase Paymaster. Verify the character appears in the user's wallet after minting.",
+        "priority": "high",
+        "dependencies": [
+          27,
+          29,
+          30
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 32,
+        "title": "Web3 활동 추적 서비스 개발",
+        "description": "캐릭터 진화를 위해 사용자 월렛의 온체인 활동을 모니터링하고 분석하는 서비스를 만듭니다.",
+        "details": "Implement a blockchain event listener using ethers.js (v6) or viem for Base chain. Create activity tracking for key actions: DeFi interactions (swaps, liquidity, yield farming), NFT transactions (minting, buying, selling), and governance participation (voting, proposals). Develop an activity classification system to categorize on-chain actions. Create an experience point (XP) calculation algorithm based on activity type and impact. Implement a worker service to process blockchain events in batches. Store activity data in Supabase with proper indexing. Create an API endpoint to query user activities. Implement real-time notifications for significant activities. Add support for historical activity import for new users. Ensure privacy considerations by only tracking public on-chain data. Implement caching to reduce RPC calls.",
+        "testStrategy": "Test activity detection with various on-chain actions. Verify XP calculation for different activity types. Test batch processing performance. Validate data storage and retrieval. Test real-time notifications. Verify historical activity import functionality. Test with high-volume activity scenarios.",
+        "priority": "high",
+        "dependencies": [
+          26,
+          28
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 33,
+        "title": "캐릭터 진화 엔진 생성",
+        "description": "추적된 Web3 활동과 경험치를 기반으로 캐릭터를 진화시키는 핵심 로직을 개발합니다.",
+        "details": "Implement the evolution rules engine that determines when and how characters evolve. Create level-up mechanics based on XP thresholds. Design trait evolution logic that changes character appearance based on activity types (e.g., high DeFi activity enhances certain visual elements). Implement special achievement triggers for unique items and effects. Create a notification system for evolution events. Develop a queueing system for processing evolution updates. Implement the SVG update process when evolution occurs. Create animation transitions between evolution stages. Implement metadata updates on the smart contract when evolution occurs. Add evolution history tracking for character storyline. Create a batching system for efficient contract updates.",
+        "testStrategy": "Test evolution triggers with various activity patterns. Verify visual changes match expected evolution rules. Test notification delivery for evolution events. Validate contract metadata updates. Test with simulated high user load. Verify evolution history is correctly recorded. Test edge cases like rapid multiple evolutions.",
+        "priority": "medium",
+        "dependencies": [
+          29,
+          32
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 34,
+        "title": "캐릭터 대시보드 UI 구현",
+        "description": "캐릭터 통계, 외형 및 진화 진행 상황을 볼 수 있는 메인 사용자 인터페이스를 만듭니다.",
+        "details": "Design and implement the main character dashboard with responsive layout. Display current character SVG with animations. Show character stats and progress bars for each stat category. Create a visual timeline of character evolution history. Display recent activities that affected the character. Implement interactive elements that respond to user actions. Create a stats breakdown section showing how activities contribute to each stat. Add sharing functionality for character display. Implement theme customization options. Create mobile-optimized views for all dashboard elements. Add tooltips and help sections for new users. Implement smooth transitions and animations for UI updates. Use React context for global state management.",
+        "testStrategy": "Test dashboard rendering with various character data. Verify responsive design on different screen sizes. Test interactive elements and animations. Validate sharing functionality. Test with different themes and customization options. Verify mobile experience on various devices. Test accessibility compliance.",
+        "priority": "medium",
+        "dependencies": [
+          29,
+          33
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 35,
+        "title": "캐릭터 NFT용 SMIL 애니메이션 시스템 개발",
+        "description": "SVG NFT 내에서 작동하고 월렛과 마켓플레이스에 표시되는 SMIL을 사용한 애니메이션 시스템을 만듭니다.",
+        "details": "Research and implement SMIL animations compatible with NFT marketplaces and wallets. Create base animations for character idle state (breathing, subtle movements). Implement level-specific animations that activate at different evolution stages. Create special effect animations for achievements and milestones. Develop a system for combining multiple animations. Implement animation triggers based on character stats and activities. Create fallback static images for platforms that don't support SMIL. Optimize animations for performance. Implement testing across different wallets and marketplaces. Create documentation for animation capabilities and limitations. Develop utility functions for generating animation code.",
+        "testStrategy": "Test animations in MetaMask, Coinbase Wallet, and OpenSea. Verify fallbacks work on non-supporting platforms. Measure performance impact of animations. Test with various character configurations. Validate animation combinations don't conflict. Test on mobile wallets.",
+        "priority": "medium",
+        "dependencies": [
+          29
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 36,
+        "title": "활동 피드 및 진행 상황 추적 구현",
+        "description": "최근 Web3 활동과 캐릭터 진화에 미치는 영향을 표시하는 사용자 인터페이스를 만듭니다.",
+        "details": "Design and implement an activity feed showing recent on-chain actions. Display XP gained from each activity with visual indicators. Create filters for different activity types. Implement real-time updates when new activities are detected. Show progress towards next level or evolution stage. Create detailed activity views with transaction information. Implement infinite scrolling for historical activities. Add search and filtering capabilities. Create visual indicators for high-impact activities. Implement activity grouping for similar actions. Add export functionality for activity history. Create shareable activity cards for social media. Implement read/unread status for activities.",
+        "testStrategy": "Test activity feed with various activity types. Verify real-time updates work correctly. Test infinite scrolling with large activity sets. Validate filtering and search functionality. Test export and sharing features. Verify XP calculations display correctly. Test on different devices and screen sizes.",
+        "priority": "medium",
+        "dependencies": [
+          32,
+          34
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 37,
+        "title": "소셜 공유 시스템 생성",
+        "description": "소셜 미디어 플랫폼에서 캐릭터 이미지와 업적을 생성하고 공유하는 기능을 개발합니다.",
+        "details": "Create an image generation service that renders character SVGs to shareable formats. Implement one-click sharing to Twitter with pre-populated text. Design shareable templates for different achievements and milestones. Create weekly/monthly progress report images. Implement custom message editing before sharing. Add hashtag suggestions based on character traits and achievements. Create unique URLs for shared characters that others can view. Implement Open Graph tags for rich previews when shared. Add tracking for share conversions. Create a gallery of shared images for each user. Implement rate limiting for image generation. Add watermarking options for shared images.",
+        "testStrategy": "Test image generation with various character states. Verify social sharing on Twitter and other platforms. Test custom message editing and hashtag suggestions. Validate Open Graph previews on different platforms. Test shared URL functionality. Verify tracking and analytics for shares. Test rate limiting and error handling.",
+        "priority": "medium",
+        "dependencies": [
+          29,
+          34
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 38,
+        "title": "알림 시스템 구현",
+        "description": "캐릭터 진화 이벤트, 업적 및 활동 이정표에 대한 알림 시스템을 만듭니다.",
+        "details": "Design and implement in-app notifications for important events. Create email notification templates for major milestones. Implement push notifications for mobile users using web push API. Create a notification preferences management UI. Implement different notification types (evolution, achievement, activity, system). Create a notification center to view history. Add read/unread status tracking. Implement notification grouping for similar events. Create rich notifications with images and interactive elements. Add deep linking from notifications to relevant app sections. Implement notification scheduling for optimal delivery times. Create analytics for notification engagement.",
+        "testStrategy": "Test notification delivery across different channels. Verify notification content and formatting. Test preference management and opt-out functionality. Validate rich notifications and interactive elements. Test notification history and status tracking. Verify deep linking works correctly. Test with high volume of notifications.",
+        "priority": "medium",
+        "dependencies": [
+          33,
+          34
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 39,
+        "title": "업적 및 이정표 시스템 개발",
+        "description": "사용자의 Web3 여정에서 특별한 업적과 이정표를 추적하고 보상하는 시스템을 만듭니다.",
+        "details": "Design an achievement system with various categories (DeFi master, NFT collector, governance participant, etc.). Implement achievement triggers based on specific on-chain activities or patterns. Create visual badges or items that unlock with achievements. Implement a UI to display earned and locked achievements. Create special character effects or items for major milestones. Implement achievement notifications. Add progress tracking for multi-step achievements. Create shareable achievement cards. Implement achievement metadata in the NFT. Add achievement history and timestamps. Create documentation for all possible achievements. Implement analytics to track popular achievements.",
+        "testStrategy": "Test achievement triggers with various activity patterns. Verify visual rewards appear correctly. Test achievement UI and progress tracking. Validate notifications for new achievements. Test sharing functionality. Verify achievement metadata in NFT. Test with simulated user journeys to ensure balanced achievement distribution.",
+        "priority": "medium",
+        "dependencies": [
+          32,
+          33
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 40,
+        "title": "캐릭터 아이템 및 액세서리 시스템 구현",
+        "description": "업적에 기반하여 캐릭터 아이템과 액세서리를 잠금 해제, 장착 및 관리하는 시스템을 만듭니다.",
+        "details": "Design a modular item system with categories (headwear, clothing, weapons, effects, backgrounds). Implement item unlocking based on achievements and milestones. Create a UI for viewing and managing unlocked items. Implement equipping/unequipping functionality that updates character appearance. Create item rarity levels (common, rare, epic, legendary). Implement special effects for item combinations. Create item metadata and descriptions. Add item preview functionality. Implement item-specific animations. Create seasonal/limited items for special events. Add item favorites and presets for quick switching. Implement item search and filtering.",
+        "testStrategy": "Test item unlocking with various achievement triggers. Verify equipping/unequipping updates character appearance. Test item combinations and special effects. Validate UI for item management. Test preview functionality. Verify item-specific animations. Test with a large number of items to ensure performance.",
+        "priority": "medium",
+        "dependencies": [
+          29,
+          39
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 41,
+        "title": "주간/월간 캐릭터 보고서 생성",
+        "description": "공유 가능한 NFT로 캐릭터 성장 및 Web3 활동의 주기적 보고서를 생성하는 기능을 개발합니다.",
+        "details": "Design templates for weekly and monthly character progress reports. Implement a service to aggregate activity data over time periods. Create visual charts and graphs showing stat growth. Generate comparative metrics against previous periods. Implement report generation as mintable NFTs. Create a scheduling system for automatic report generation. Implement email delivery of reports. Add social sharing functionality for reports. Create an archive of past reports. Implement custom report timeframes. Add report preferences and customization options. Create printable/downloadable report versions.",
+        "testStrategy": "Test report generation with various activity patterns. Verify visual elements and data accuracy. Test NFT minting of reports. Validate scheduling and automatic generation. Test email delivery and formatting. Verify social sharing functionality. Test with different timeframes and customization options.",
+        "priority": "low",
+        "dependencies": [
+          32,
+          37
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 42,
+        "title": "크로스체인 활동 추적 구현",
+        "description": "Base 외에도 여러 블록체인에서 사용자 활동을 모니터링하도록 활동 추적 시스템을 확장합니다.",
+        "details": "Research and implement cross-chain indexing using Moralis or similar services (latest version). Add support for Ethereum mainnet, Polygon, and other major chains. Create a unified activity model that normalizes data across chains. Implement chain-specific activity parsers. Create a weighting system for activities on different chains. Update the UI to show chain-specific activities. Implement chain filtering in the activity feed. Create cross-chain achievement triggers. Update XP calculation to account for multi-chain activities. Implement efficient polling or webhook system for multi-chain monitoring. Create documentation for supported chains and activities. Add chain icons and identifiers in the UI.",
+        "testStrategy": "Test activity detection across multiple chains. Verify normalization of different activity types. Test chain filtering and display. Validate XP calculation with multi-chain activities. Test performance with simultaneous monitoring of multiple chains. Verify cross-chain achievements trigger correctly. Test with various wallet configurations.",
+        "priority": "low",
+        "dependencies": [
+          32
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 43,
+        "title": "커뮤니티 기능 및 리더보드 개발",
+        "description": "리더보드, 캐릭터 비교 및 소셜 상호작용을 포함한 커뮤니티 기능을 만듭니다.",
+        "details": "Design and implement leaderboards for different categories (overall level, DeFi mastery, etc.). Create character comparison functionality to see stats side-by-side. Implement character discovery to find interesting characters from other users. Create a following system to track favorite characters. Implement activity feeds showing community highlights. Add commenting or reaction functionality for shared achievements. Create weekly/monthly competitions based on specific activities. Implement badges for leaderboard positions. Create community challenges with group rewards. Add privacy controls for visibility preferences. Implement anti-abuse measures for community features. Create analytics for community engagement.",
+        "testStrategy": "Test leaderboard accuracy and updates. Verify character comparison functionality. Test discovery features with various search criteria. Validate following system and activity feeds. Test commenting and reaction functionality. Verify competition mechanics and rewards. Test privacy controls and visibility settings. Test with simulated high user load.",
+        "priority": "low",
+        "dependencies": [
+          34,
+          37
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 44,
+        "title": "분석 및 인사이트 대시보드 구현",
+        "description": "사용자의 Web3 활동 패턴과 캐릭터 성장에 대한 상세한 인사이트를 보여주는 분석 대시보드를 만듭니다.",
+        "details": "Design and implement an analytics dashboard with visual charts and graphs. Create activity breakdown by category, protocol, and time period. Implement trend analysis for activity patterns. Show comparative metrics against community averages. Create custom date range selection for analytics. Implement export functionality for data and charts. Add predictive insights based on activity patterns. Create protocol-specific analytics views. Implement gas usage and efficiency metrics. Add portfolio value tracking and performance. Create recommendations based on activity analysis. Implement printable/downloadable reports. Add data privacy controls and anonymization options.",
+        "testStrategy": "Test analytics calculations with various activity patterns. Verify chart rendering and data visualization. Test custom date ranges and filtering. Validate export functionality and formats. Test comparative metrics against sample community data. Verify recommendations are relevant to user activities. Test with large datasets to ensure performance.",
+        "priority": "low",
+        "dependencies": [
+          32,
+          36
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 45,
+        "title": "서드파티 통합을 위한 API 생성",
+        "description": "서드파티 애플리케이션이 캐릭터 진화 시스템과 통합할 수 있게 하는 공개 API를 개발합니다.",
+        "details": "Design a RESTful API for character data access and activity submission. Create comprehensive API documentation using OpenAPI/Swagger. Implement authentication and authorization for API access. Create rate limiting and usage tiers. Implement webhook functionality for real-time updates. Create SDK packages for common languages (JavaScript, Python). Implement versioning strategy for API evolution. Add analytics for API usage. Create developer portal for API key management. Implement sandbox environment for testing. Add example applications and code snippets. Create community forum for developer support. Implement proper error handling and status codes.",
+        "testStrategy": "Test API endpoints with various request patterns. Verify authentication and authorization mechanisms. Test rate limiting and quota enforcement. Validate webhook delivery and reliability. Test SDKs in sample applications. Verify documentation accuracy and completeness. Test error handling with invalid requests. Test with simulated high load to ensure performance.",
+        "priority": "low",
+        "dependencies": [
+          28,
+          32,
+          33
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 46,
+        "title": "프로젝트 초기화 및 Git 저장소 설정",
+        "description": "Git 저장소를 초기화하고 기본 프로젝트 파일들을 생성하여 개발 환경의 기초를 구축합니다.",
+        "status": "in-progress",
+        "dependencies": [],
+        "priority": "high",
+        "details": "1. Git 저장소 초기화:\n   - 프로젝트 루트 디렉토리에서 `git init` 명령어를 실행하여 새 Git 저장소 생성\n   - 원격 저장소(GitHub, GitLab 등)를 생성하고 로컬 저장소와 연결\n\n2. .gitignore 파일 설정:\n   - Node.js와 React 프로젝트에 적합한 .gitignore 파일 생성\n   - 다음 항목 포함: node_modules/, .env, .DS_Store, build/, dist/, coverage/\n   - 개발 환경별 임시 파일 및 로그 파일 제외 설정\n\n3. README.md 파일 구조 생성:\n   - 프로젝트 제목 및 간략한 설명\n   - 설치 및 실행 방법\n   - 주요 기능 목록\n   - 기술 스택 정보\n   - 기여 방법\n   - 라이센스 정보\n\n4. MIT 라이센스 파일 추가:\n   - LICENSE 파일 생성\n   - MIT 라이센스 텍스트 추가 (연도 및 저작권자 정보 포함)\n\n5. 초기 커밋 생성:\n   - `git add .` 명령어로 모든 파일 스테이징\n   - `git commit -m \"Initial commit: Project setup\"` 명령어로 초기 커밋 생성\n   - `git push -u origin main` 명령어로 원격 저장소에 푸시\n\n6. 브랜치 전략 설정:\n   - main/master 브랜치를 안정적인 릴리스 버전으로 유지\n   - develop 브랜치 생성 (개발 중인 코드용)\n   - feature/, bugfix/, release/ 등의 브랜치 네이밍 컨벤션 문서화",
+        "testStrategy": "1. Git 저장소 초기화 검증:\n   - `git status` 명령어로 저장소가 올바르게 초기화되었는지 확인\n   - `.git` 디렉토리가 프로젝트 루트에 생성되었는지 확인\n\n2. .gitignore 파일 검증:\n   - 파일이 프로젝트 루트에 존재하는지 확인\n   - 테스트 파일 생성 후 무시되는지 확인 (예: 빈 node_modules 디렉토리 생성 후 `git status`로 추적되지 않는지 확인)\n   - 다양한 개발 환경에서 임시 파일이 적절히 무시되는지 테스트\n\n3. README.md 파일 검증:\n   - 마크다운 형식이 올바른지 확인 (GitHub/GitLab에서 미리보기)\n   - 모든 필수 섹션이 포함되어 있는지 확인\n   - 설치 및 실행 지침이 명확하고 정확한지 검증\n\n4. 라이센스 파일 검증:\n   - LICENSE 파일이 프로젝트 루트에 존재하는지 확인\n   - 라이센스 텍스트가 완전하고 정확한지 확인 (연도 및 저작권자 정보 포함)\n\n5. 초기 커밋 검증:\n   - `git log` 명령어로 초기 커밋이 존재하는지 확인\n   - 원격 저장소에 변경사항이 올바르게 푸시되었는지 확인\n\n6. 브랜치 구조 검증:\n   - `git branch -a` 명령어로 필요한 브랜치가 생성되었는지 확인\n   - 각 브랜치에서 간단한 변경 후 병합 테스트 수행",
+        "subtasks": []
+      },
+      {
+        "id": 47,
+        "title": "Node.js 프로젝트 기본 설정 구성",
+        "description": "package.json을 초기화하고 프로젝트 메타데이터 및 기본 스크립트를 설정합니다.",
+        "status": "pending",
+        "dependencies": [
+          46
+        ],
+        "priority": "high",
+        "details": "1. package.json 초기화:\n   - 프로젝트 루트 디렉토리에서 `npm init -y` 명령어를 실행하여 기본 package.json 파일 생성\n   - 또는 `npm init`을 실행하고 대화형 프롬프트를 통해 세부 정보 입력\n\n2. 프로젝트 메타데이터 설정:\n   - name: 프로젝트 이름 (소문자, 하이픈 사용, 공백 없음)\n   - version: 시맨틱 버저닝 규칙을 따른 버전 (예: \"1.0.0\")\n   - description: 프로젝트에 대한 간결한 설명\n   - author: 작성자 정보 (예: \"Name <email@example.com>\")\n   - license: 라이센스 유형 (예: \"MIT\")\n   - repository: Git 저장소 정보 설정\n   - keywords: 프로젝트 관련 키워드 배열 추가\n\n3. 기본 스크립트 설정:\n   ```json\n   \"scripts\": {\n     \"start\": \"node src/index.js\",\n     \"dev\": \"nodemon src/index.js\",\n     \"build\": \"NODE_ENV=production node build.js\",\n     \"test\": \"jest\",\n     \"lint\": \"eslint .\"\n   }\n   ```\n\n4. Node.js 엔진 버전 명시:\n   ```json\n   \"engines\": {\n     \"node\": \">=18.0.0\"\n   }\n   ```\n\n5. 프로젝트 타입 설정:\n   - ES 모듈 사용 시:\n     ```json\n     \"type\": \"module\"\n     ```\n   - CommonJS 사용 시:\n     ```json\n     \"type\": \"commonjs\"\n     ```\n   - 또는 type 필드를 생략하면 기본값으로 \"commonjs\" 사용\n\n6. 기본 개발 의존성 추가:\n   ```bash\n   npm install --save-dev nodemon eslint jest\n   ```\n\n7. .npmrc 파일 생성 (선택사항):\n   ```\n   save-exact=true\n   engine-strict=true\n   ```\n\n8. package-lock.json 관리:\n   - 이 파일이 버전 관리에 포함되도록 설정\n   - 팀 프로젝트의 경우 의존성 버전 일관성 유지를 위해 중요",
+        "testStrategy": "1. package.json 파일 검증:\n   - 프로젝트 루트 디렉토리에 package.json 파일이 존재하는지 확인\n   - JSON 형식이 유효한지 검증: `npm run test` 또는 `node -e \"require('./package.json')\"`\n\n2. 메타데이터 검증:\n   - 필수 필드(name, version, description, author)가 올바르게 설정되었는지 확인\n   - name이 npm 명명 규칙을 준수하는지 확인 (소문자, 하이픈 사용, 공백 없음)\n   - version이 시맨틱 버저닝 형식(X.Y.Z)을 따르는지 확인\n\n3. 스크립트 기능 테스트:\n   - `npm run dev` 명령으로 개발 서버가 정상적으로 시작되는지 확인\n   - `npm start` 명령으로 프로덕션 모드에서 애플리케이션이 실행되는지 확인\n   - `npm test` 명령으로 테스트 스위트가 실행되는지 확인\n   - `npm run build` 명령으로 빌드 프로세스가 정상 작동하는지 확인\n\n4. 엔진 버전 검증:\n   - 현재 Node.js 버전이 지정된 엔진 요구사항을 충족하는지 확인\n   - `node -v` 명령으로 버전 확인\n\n5. 모듈 타입 검증:\n   - 설정된 타입(module/commonjs)에 따라 import/require 구문이 올바르게 작동하는지 확인\n   - ES 모듈 설정 시 테스트 파일 생성:\n     ```javascript\n     // test.js\n     import { readFileSync } from 'fs';\n     console.log('ES Module working');\n     ```\n   - CommonJS 설정 시 테스트 파일 생성:\n     ```javascript\n     // test.js\n     const { readFileSync } = require('fs');\n     console.log('CommonJS working');\n     ```\n   - `node test.js` 명령으로 실행하여 오류 없이 작동하는지 확인\n\n6. 의존성 설치 검증:\n   - `npm ls --depth=0` 명령으로 필요한 모든 패키지가 설치되었는지 확인\n   - node_modules 디렉토리가 생성되었는지 확인",
+        "subtasks": []
+      },
+      {
+        "id": 48,
+        "title": "TypeScript 설정 및 구성",
+        "description": "TypeScript를 설치하고 tsconfig.json을 설정하여 타입 안전성을 확보합니다.",
+        "status": "pending",
+        "dependencies": [
+          47
+        ],
+        "priority": "high",
+        "details": "1. TypeScript 및 관련 패키지 설치:\n   ```bash\n   npm install --save-dev typescript @types/node @types/react\n   ```\n\n2. tsconfig.json 파일 생성 및 구성:\n   - 프로젝트 루트에 tsconfig.json 파일 생성\n   - 기본 설정으로 시작하려면 `npx tsc --init` 명령어 사용\n   - 다음과 같은 주요 설정 구성:\n   ```json\n   {\n     \"compilerOptions\": {\n       \"target\": \"es2018\",\n       \"module\": \"esnext\",\n       \"moduleResolution\": \"node\",\n       \"jsx\": \"preserve\",\n       \"strict\": true,\n       \"esModuleInterop\": true,\n       \"skipLibCheck\": true,\n       \"forceConsistentCasingInFileNames\": true,\n       \"lib\": [\"dom\", \"dom.iterable\", \"esnext\"],\n       \"allowJs\": true,\n       \"noEmit\": true,\n       \"incremental\": true,\n       \"resolveJsonModule\": true,\n       \"isolatedModules\": true\n     },\n     \"include\": [\"src/**/*.ts\", \"src/**/*.tsx\"],\n     \"exclude\": [\"node_modules\"]\n   }\n   ```\n\n3. Next.js 프로젝트를 위한 추가 설정 (해당하는 경우):\n   - Next.js 프로젝트의 경우 다음 설정 추가:\n   ```json\n   {\n     \"compilerOptions\": {\n       \"jsx\": \"preserve\",\n       \"baseUrl\": \".\",\n       \"paths\": {\n         \"@/*\": [\"./src/*\"]\n       }\n     },\n     \"include\": [\"next-env.d.ts\", \"**/*.ts\", \"**/*.tsx\"],\n     \"exclude\": [\"node_modules\"]\n   }\n   ```\n\n4. 타입 체크 스크립트 추가:\n   - package.json의 scripts 섹션에 타입 체크 명령어 추가:\n   ```json\n   \"scripts\": {\n     \"type-check\": \"tsc --noEmit\",\n     \"type-check:watch\": \"tsc --noEmit --watch\"\n   }\n   ```\n\n5. 개발용 타입 체크 도구 설정:\n   - ESLint와 TypeScript 통합 설정:\n   ```bash\n   npm install --save-dev @typescript-eslint/parser @typescript-eslint/eslint-plugin\n   ```\n   - .eslintrc.js 파일에 TypeScript 관련 설정 추가:\n   ```javascript\n   module.exports = {\n     parser: '@typescript-eslint/parser',\n     plugins: ['@typescript-eslint'],\n     extends: [\n       'eslint:recommended',\n       'plugin:@typescript-eslint/recommended'\n     ],\n     rules: {\n       // 프로젝트에 맞는 규칙 설정\n     }\n   }\n   ```\n\n6. 기존 JavaScript 파일을 TypeScript로 마이그레이션:\n   - .js 파일을 .ts로, .jsx 파일을 .tsx로 확장자 변경\n   - 점진적으로 타입 정의 추가\n   - 필요한 경우 `// @ts-ignore` 또는 `// @ts-nocheck` 주석을 사용하여 일시적으로 타입 체크 무시\n\n7. IDE 설정:\n   - VS Code에서 TypeScript 지원 활성화\n   - 필요한 경우 TypeScript 관련 확장 프로그램 설치",
+        "testStrategy": "1. TypeScript 설치 확인:\n   - `npm list typescript` 명령어로 TypeScript가 올바르게 설치되었는지 확인\n   - `npx tsc --version`으로 TypeScript 컴파일러 버전 확인\n\n2. tsconfig.json 파일 검증:\n   - 파일이 프로젝트 루트에 존재하는지 확인\n   - `npx tsc --noEmit`을 실행하여 구성 파일이 유효한지 확인\n   - 주요 설정(target, module, strict 등)이 프로젝트 요구사항에 맞게 설정되었는지 검토\n\n3. 타입 체크 스크립트 테스트:\n   - `npm run type-check` 명령어 실행하여 타입 체크가 정상 작동하는지 확인\n   - 의도적으로 타입 오류가 있는 코드를 작성하고 타입 체크가 오류를 감지하는지 확인\n\n4. Next.js 타입 설정 검증 (해당하는 경우):\n   - Next.js 프로젝트에서 `next dev` 명령어 실행 시 TypeScript 오류가 없는지 확인\n   - Next.js 관련 타입(GetServerSideProps, GetStaticProps 등)이 올바르게 작동하는지 테스트\n\n5. ESLint와 TypeScript 통합 테스트:\n   - `npx eslint src/**/*.ts` 명령어로 TypeScript 파일에 대한 린팅이 작동하는지 확인\n   - TypeScript 관련 ESLint 규칙이 적용되는지 확인\n\n6. IDE 지원 확인:\n   - VS Code에서 TypeScript 파일을 열고 코드 자동 완성, 타입 힌트 등이 작동하는지 확인\n   - 타입 오류가 IDE에서 실시간으로 표시되는지 확인",
+        "subtasks": []
+      },
+      {
+        "id": 49,
+        "title": "프로젝트 폴더 구조 생성",
+        "description": "체계적인 개발을 위한 기본 폴더 구조와 인덱스 파일들을 생성합니다.",
+        "status": "pending",
+        "dependencies": [
+          46,
+          47,
+          48
+        ],
+        "priority": "high",
+        "details": "1. 프로젝트 루트 디렉토리에 다음 폴더 구조 생성:\n\n   ```\n   project-root/\n   ├── src/\n   │   ├── components/\n   │   ├── pages/\n   │   ├── utils/\n   │   ├── types/\n   │   ├── hooks/\n   │   └── index.ts\n   ├── public/\n   │   └── .gitkeep\n   └── docs/\n       └── .gitkeep\n   ```\n\n2. src/ 디렉토리 구성:\n   - `src/` 디렉토리는 모든 소스 코드의 루트 폴더로 사용\n   - `components/` 폴더에 재사용 가능한 UI 컴포넌트 배치\n   - `pages/` 폴더에 라우팅 가능한 페이지 컴포넌트 배치\n   - `utils/` 폴더에 유틸리티 함수 및 헬퍼 모듈 배치\n   - `types/` 폴더에 TypeScript 타입 정의 파일 배치\n   - `hooks/` 폴더에 커스텀 React 훅 배치\n   - 각 폴더에 `.gitkeep` 파일 추가하여 빈 디렉토리도 Git에 포함되도록 설정\n\n3. 기본 index 파일 생성:\n   - `src/index.ts` - 애플리케이션 진입점 파일 생성\n   - `src/components/index.ts` - 컴포넌트 내보내기를 위한 배럴 파일\n   - `src/pages/index.ts` - 페이지 내보내기를 위한 배럴 파일\n   - `src/utils/index.ts` - 유틸리티 함수 내보내기를 위한 배럴 파일\n   - `src/types/index.ts` - 타입 정의 내보내기를 위한 배럴 파일\n   - `src/hooks/index.ts` - 커스텀 훅 내보내기를 위한 배럴 파일\n\n4. public/ 디렉토리 구성:\n   - 정적 파일(이미지, 폰트, 아이콘 등)을 저장하는 디렉토리\n   - 빌드 시 그대로 복사되는 파일들을 위한 공간\n   - 필요한 경우 하위에 `images/`, `fonts/`, `icons/` 등의 폴더 추가\n\n5. docs/ 디렉토리 구성:\n   - 프로젝트 문서화를 위한 디렉토리\n   - API 문서, 컴포넌트 사용법, 개발 가이드라인 등을 저장\n   - 필요한 경우 `api/`, `components/`, `guides/` 등의 하위 폴더 추가\n\n6. 각 폴더에 README.md 파일 추가:\n   - 각 디렉토리의 목적과 구조에 대한 간략한 설명 포함\n   - 파일 명명 규칙 및 구성 방식에 대한 가이드라인 제공",
+        "testStrategy": "1. 폴더 구조 검증:\n   - 프로젝트 루트에서 `find . -type d -not -path \"*/node_modules/*\" -not -path \"*/.git/*\"` 명령어를 실행하여 모든 디렉토리가 올바르게 생성되었는지 확인\n   - 다음 디렉토리가 존재하는지 확인: src/, src/components/, src/pages/, src/utils/, src/types/, src/hooks/, public/, docs/\n\n2. 기본 파일 검증:\n   - `find . -type f -name \"index.ts\" -not -path \"*/node_modules/*\"` 명령어로 모든 index.ts 파일이 생성되었는지 확인\n   - 각 디렉토리에 .gitkeep 또는 README.md 파일이 존재하는지 확인하여 빈 디렉토리도 Git에 포함되는지 검증\n\n3. 파일 구조 일관성 검증:\n   - 모든 폴더 이름이 소문자로 되어있는지 확인\n   - 모든 index.ts 파일이 올바른 내보내기 구문을 포함하고 있는지 확인\n   - TypeScript 컴파일러로 기본 파일들이 오류 없이 컴파일되는지 확인: `npx tsc --noEmit`\n\n4. Git 저장소 검증:\n   - `git status` 명령어로 모든 디렉토리와 파일이 Git에 추가되었는지 확인\n   - 빈 디렉토리도 .gitkeep 파일 덕분에 저장소에 포함되는지 확인\n\n5. 프로젝트 구조 문서화 검증:\n   - 각 폴더의 README.md 파일이 해당 디렉토리의 목적과 사용법을 명확하게 설명하는지 검토\n   - 문서 내용이 실제 폴더 구조 및 명명 규칙과 일치하는지 확인",
+        "subtasks": []
+      },
+      {
+        "id": 50,
+        "title": "코드 품질 도구 설정 (ESLint, Prettier)",
+        "description": "코드 품질과 일관성을 위해 ESLint와 Prettier를 설치하고 설정합니다.",
+        "status": "pending",
+        "dependencies": [
+          46,
+          47,
+          48
+        ],
+        "priority": "medium",
+        "details": "1. ESLint 설치 및 설정:\n   ```bash\n   npm install --save-dev eslint eslint-plugin-react eslint-plugin-react-hooks @typescript-eslint/parser @typescript-eslint/eslint-plugin\n   ```\n\n2. Prettier 설치:\n   ```bash\n   npm install --save-dev prettier eslint-config-prettier eslint-plugin-prettier\n   ```\n\n3. ESLint 구성 파일 생성:\n   - 프로젝트 루트에 `.eslintrc.json` 파일 생성:\n   ```json\n   {\n     \"env\": {\n       \"browser\": true,\n       \"es2021\": true,\n       \"node\": true\n     },\n     \"extends\": [\n       \"eslint:recommended\",\n       \"plugin:react/recommended\",\n       \"plugin:@typescript-eslint/recommended\",\n       \"plugin:react-hooks/recommended\",\n       \"plugin:prettier/recommended\"\n     ],\n     \"parser\": \"@typescript-eslint/parser\",\n     \"parserOptions\": {\n       \"ecmaFeatures\": {\n         \"jsx\": true\n       },\n       \"ecmaVersion\": 12,\n       \"sourceType\": \"module\"\n     },\n     \"plugins\": [\n       \"react\",\n       \"@typescript-eslint\",\n       \"prettier\"\n     ],\n     \"rules\": {\n       \"react/react-in-jsx-scope\": \"off\",\n       \"react/prop-types\": \"off\",\n       \"@typescript-eslint/explicit-module-boundary-types\": \"off\",\n       \"prettier/prettier\": \"error\"\n     },\n     \"settings\": {\n       \"react\": {\n         \"version\": \"detect\"\n       }\n     }\n   }\n   ```\n\n4. Prettier 구성 파일 생성:\n   - 프로젝트 루트에 `.prettierrc` 파일 생성:\n   ```json\n   {\n     \"semi\": true,\n     \"tabWidth\": 2,\n     \"printWidth\": 100,\n     \"singleQuote\": true,\n     \"trailingComma\": \"es5\",\n     \"bracketSpacing\": true,\n     \"jsxBracketSameLine\": false,\n     \"arrowParens\": \"avoid\",\n     \"endOfLine\": \"lf\"\n   }\n   ```\n\n5. VS Code 설정 구성:\n   - `.vscode/settings.json` 파일 생성:\n   ```json\n   {\n     \"editor.formatOnSave\": true,\n     \"editor.codeActionsOnSave\": {\n       \"source.fixAll.eslint\": true\n     },\n     \"editor.defaultFormatter\": \"esbenp.prettier-vscode\",\n     \"eslint.validate\": [\n       \"javascript\",\n       \"javascriptreact\",\n       \"typescript\",\n       \"typescriptreact\"\n     ]\n   }\n   ```\n\n6. .gitignore에 추가할 항목:\n   ```\n   # ESLint 캐시\n   .eslintcache\n   ```\n\n7. package.json에 린트 스크립트 추가:\n   ```json\n   \"scripts\": {\n     \"lint\": \"eslint --ext .js,.jsx,.ts,.tsx src/\",\n     \"lint:fix\": \"eslint --ext .js,.jsx,.ts,.tsx src/ --fix\"\n   }\n   ```\n\n8. 에디터 확장 프로그램 권장 설정:\n   - VS Code 사용자를 위한 `.vscode/extensions.json` 파일 생성:\n   ```json\n   {\n     \"recommendations\": [\n       \"dbaeumer.vscode-eslint\",\n       \"esbenp.prettier-vscode\"\n     ]\n   }\n   ```",
+        "testStrategy": "1. 설치 확인:\n   - `npm list eslint prettier` 명령어로 ESLint와 Prettier가 올바르게 설치되었는지 확인\n   - 필요한 모든 플러그인이 설치되었는지 확인\n\n2. 구성 파일 검증:\n   - `.eslintrc.json` 파일이 프로젝트 루트에 존재하는지 확인\n   - `.prettierrc` 파일이 프로젝트 루트에 존재하는지 확인\n   - `.vscode/settings.json` 파일이 존재하는지 확인\n   - 각 파일의 JSON 형식이 유효한지 검증\n\n3. 린트 스크립트 테스트:\n   - `npm run lint` 명령어를 실행하여 오류 없이 실행되는지 확인\n   - 의도적으로 ESLint 규칙을 위반하는 코드를 작성하고 `npm run lint`가 오류를 감지하는지 확인\n   - `npm run lint:fix` 명령어로 자동 수정 가능한 문제가 해결되는지 확인\n\n4. 에디터 통합 테스트:\n   - VS Code에서 파일을 열고 저장할 때 자동 포맷팅이 적용되는지 확인\n   - ESLint 오류 및 경고가 에디터에 표시되는지 확인\n   - 코드 작성 시 실시간으로 린트 피드백이 제공되는지 확인\n\n5. TypeScript 통합 테스트:\n   - TypeScript 파일에서 ESLint 규칙이 올바르게 적용되는지 확인\n   - TypeScript 관련 규칙이 제대로 작동하는지 확인\n\n6. React 통합 테스트:\n   - React 컴포넌트 파일에서 ESLint 규칙이 올바르게 적용되는지 확인\n   - React 관련 규칙(hooks 규칙 등)이 제대로 작동하는지 확인",
+        "subtasks": []
+      },
+      {
+        "id": 51,
+        "title": "환경변수 설정 및 관리 시스템 구축",
+        "description": "개발, 스테이징, 프로덕션 환경별 환경변수 파일을 생성하고 관리합니다.",
+        "status": "pending",
+        "dependencies": [
+          46,
+          47,
+          48,
+          49
+        ],
+        "priority": "high",
+        "details": "1. 환경변수 템플릿 파일 생성:\n   - 프로젝트 루트에 `.env.example` 파일 생성\n   - 필요한 모든 환경변수를 주석과 함께 명시 (실제 값은 포함하지 않음)\n   ```\n   # API 설정\n   API_URL=\n   API_KEY=\n   \n   # 데이터베이스 설정\n   DB_HOST=\n   DB_PORT=\n   DB_USER=\n   DB_PASSWORD=\n   DB_NAME=\n   \n   # 앱 설정\n   NODE_ENV=development\n   PORT=3000\n   ```\n\n2. 로컬 개발용 환경변수 파일 생성:\n   - `.env.local` 파일 생성 (이 파일은 .gitignore에 추가되어야 함)\n   - 로컬 개발에 필요한 실제 값 설정\n   - `.env.example`의 구조를 따르되 실제 개발 값 입력\n\n3. 환경별 환경변수 파일 설정:\n   - `.env.development` - 개발 환경 설정\n   - `.env.staging` - 스테이징 환경 설정\n   - `.env.production` - 프로덕션 환경 설정\n   - 각 파일에는 해당 환경에 맞는 설정값 포함\n\n4. TypeScript 환경변수 타입 정의:\n   - `src/types/env.d.ts` 파일 생성\n   - 환경변수에 대한 타입 정의 추가\n   ```typescript\n   declare namespace NodeJS {\n     interface ProcessEnv {\n       NODE_ENV: 'development' | 'staging' | 'production';\n       PORT: string;\n       API_URL: string;\n       API_KEY: string;\n       DB_HOST: string;\n       DB_PORT: string;\n       DB_USER: string;\n       DB_PASSWORD: string;\n       DB_NAME: string;\n       // 추가 환경변수 타입 정의\n     }\n   }\n   ```\n\n5. 환경변수 검증 로직 구현:\n   - `src/utils/env-validator.ts` 파일 생성\n   - 필수 환경변수 존재 여부 및 형식 검증 로직 구현\n   ```typescript\n   export function validateEnv(): boolean {\n     const requiredEnvVars = [\n       'API_URL',\n       'API_KEY',\n       'DB_HOST',\n       'DB_PORT',\n       // 기타 필수 환경변수\n     ];\n     \n     const missingEnvVars = requiredEnvVars.filter(\n       (envVar) => !process.env[envVar]\n     );\n     \n     if (missingEnvVars.length > 0) {\n       console.error('Missing required environment variables:', missingEnvVars);\n       return false;\n     }\n     \n     // 추가 유효성 검사 (형식, 값 범위 등)\n     \n     return true;\n   }\n   ```\n\n6. 환경변수 로드 및 검증 통합:\n   - 애플리케이션 시작 시 환경변수 검증 로직 실행\n   - `src/index.ts` 또는 진입점 파일에 다음 코드 추가:\n   ```typescript\n   import { validateEnv } from './utils/env-validator';\n   \n   if (!validateEnv()) {\n     process.exit(1);\n   }\n   \n   // 애플리케이션 시작 코드\n   ```\n\n7. 환경변수 사용 예시 문서화:\n   - `docs/environment-variables.md` 파일 생성\n   - 각 환경변수의 목적, 형식, 예시값 등 문서화\n   - 환경변수 추가/변경 시 프로세스 설명",
+        "testStrategy": "1. 환경변수 파일 구조 검증:\n   - `.env.example` 파일이 존재하고 필요한 모든 환경변수가 포함되어 있는지 확인\n   - `.env.local`, `.env.development`, `.env.staging`, `.env.production` 파일이 올바른 형식으로 생성되었는지 확인\n   - `.gitignore`에 `.env.local` 및 기타 민감한 환경변수 파일이 포함되어 있는지 확인\n\n2. TypeScript 타입 정의 검증:\n   - `src/types/env.d.ts` 파일이 존재하는지 확인\n   - 타입 정의가 모든 환경변수를 포함하는지 확인\n   - 다음 명령어로 타입 오류가 없는지 확인: `npx tsc --noEmit`\n   - 환경변수를 사용하는 코드에서 타입 추론이 올바르게 작동하는지 확인\n\n3. 환경변수 검증 로직 테스트:\n   - 필수 환경변수가 누락된 경우 오류를 반환하는지 테스트\n   ```bash\n   # 필수 환경변수 제거 후 테스트\n   NODE_ENV=test API_URL= npm start\n   ```\n   - 잘못된 형식의 환경변수에 대한 검증이 작동하는지 테스트\n   - 모든 필수 환경변수가 제공된 경우 애플리케이션이 정상적으로 시작되는지 확인\n\n4. 환경별 설정 테스트:\n   - 각 환경(개발, 스테이징, 프로덕션)에서 올바른 환경변수 파일이 로드되는지 확인\n   ```bash\n   # 개발 환경 테스트\n   NODE_ENV=development npm start\n   \n   # 스테이징 환경 테스트\n   NODE_ENV=staging npm start\n   \n   # 프로덕션 환경 테스트\n   NODE_ENV=production npm start\n   ```\n   - 각 환경에서 환경별 설정이 올바르게 적용되는지 확인\n\n5. 문서화 검증:\n   - `docs/environment-variables.md` 파일이 존재하고 모든 환경변수에 대한 설명을 포함하는지 확인\n   - 문서의 지침에 따라 새 개발자가 환경 설정을 쉽게 할 수 있는지 테스트",
+        "subtasks": []
+      },
+      {
+        "id": 52,
+        "title": "Next.js 애플리케이션 초기 생성",
+        "description": "Next.js 프로젝트를 생성하고 Tailwind CSS를 설정하여 기본 애플리케이션 구조를 구축합니다.",
+        "status": "pending",
+        "dependencies": [
+          47,
+          48,
+          49,
+          50
+        ],
+        "priority": "high",
+        "details": "1. Next.js 프로젝트 생성:\n   ```bash\n   npx create-next-app@latest my-project\n   ```\n   - 프로젝트 생성 시 다음 옵션 선택:\n     - TypeScript: Yes\n     - ESLint: Yes\n     - Tailwind CSS: Yes\n     - src/ directory: Yes\n     - App Router: Yes\n     - Import alias: Yes (기본값 '@/*')\n\n2. 프로젝트 디렉토리로 이동:\n   ```bash\n   cd my-project\n   ```\n\n3. Tailwind CSS 설정 확인 및 필요시 추가 설정:\n   - tailwind.config.js 파일이 올바르게 생성되었는지 확인\n   - 필요한 경우 추가 플러그인 설치:\n   ```bash\n   npm install -D @tailwindcss/forms @tailwindcss/typography\n   ```\n   - tailwind.config.js 파일에 플러그인 추가:\n   ```javascript\n   module.exports = {\n     // 기존 설정 유지\n     plugins: [\n       require('@tailwindcss/forms'),\n       require('@tailwindcss/typography'),\n     ],\n   }\n   ```\n\n4. 기본 페이지 구조 생성 (app router 사용):\n   - src/app 디렉토리 구조 확인 및 필요한 페이지 생성:\n   ```\n   src/app/\n   ├── page.tsx         # 홈페이지\n   ├── layout.tsx       # 루트 레이아웃\n   ├── globals.css      # 전역 스타일\n   ├── about/\n   │   └── page.tsx     # 소개 페이지\n   ├── dashboard/\n   │   └── page.tsx     # 대시보드 페이지\n   └── api/\n       └── route.ts     # API 라우트 예시\n   ```\n\n5. 기본 레이아웃 컴포넌트 생성:\n   - src/app/layout.tsx 파일 수정:\n   ```tsx\n   import './globals.css'\n   import type { Metadata } from 'next'\n   import { Inter } from 'next/font/google'\n   import Header from '@/components/Header'\n   import Footer from '@/components/Footer'\n\n   const inter = Inter({ subsets: ['latin'] })\n\n   export const metadata: Metadata = {\n     title: '프로젝트 이름',\n     description: '프로젝트 설명',\n   }\n\n   export default function RootLayout({\n     children,\n   }: {\n     children: React.ReactNode\n   }) {\n     return (\n       <html lang=\"ko\">\n         <body className={inter.className}>\n           <Header />\n           <main className=\"min-h-screen p-4\">{children}</main>\n           <Footer />\n         </body>\n       </html>\n     )\n   }\n   ```\n\n6. 공통 컴포넌트 생성:\n   - src/components 디렉토리에 Header와 Footer 컴포넌트 생성:\n   - src/components/Header.tsx:\n   ```tsx\n   import Link from 'next/link'\n\n   export default function Header() {\n     return (\n       <header className=\"bg-gray-800 text-white p-4\">\n         <nav className=\"flex justify-between items-center\">\n           <Link href=\"/\" className=\"text-xl font-bold\">프로젝트 이름</Link>\n           <div className=\"space-x-4\">\n             <Link href=\"/\">홈</Link>\n             <Link href=\"/about\">소개</Link>\n             <Link href=\"/dashboard\">대시보드</Link>\n           </div>\n         </nav>\n       </header>\n     )\n   }\n   ```\n   - src/components/Footer.tsx:\n   ```tsx\n   export default function Footer() {\n     return (\n       <footer className=\"bg-gray-800 text-white p-4 text-center\">\n         <p>© {new Date().getFullYear()} 프로젝트 이름. All rights reserved.</p>\n       </footer>\n     )\n   }\n   ```\n\n7. 홈페이지 구현:\n   - src/app/page.tsx 파일 수정:\n   ```tsx\n   export default function Home() {\n     return (\n       <div className=\"container mx-auto py-8\">\n         <h1 className=\"text-3xl font-bold mb-6\">환영합니다!</h1>\n         <p className=\"mb-4\">Next.js와 Tailwind CSS로 구축된 애플리케이션입니다.</p>\n         <div className=\"grid grid-cols-1 md:grid-cols-3 gap-4 mt-8\">\n           {/* 예시 카드 컴포넌트들 */}\n           {[1, 2, 3].map((item) => (\n             <div key={item} className=\"bg-white p-6 rounded-lg shadow-md\">\n               <h2 className=\"text-xl font-semibold mb-2\">기능 {item}</h2>\n               <p className=\"text-gray-600\">이 기능에 대한 간단한 설명입니다.</p>\n             </div>\n           ))}\n         </div>\n       </div>\n     )\n   }\n   ```\n\n8. 개발 서버 실행 및 테스트:\n   ```bash\n   npm run dev\n   ```\n   - 브라우저에서 http://localhost:3000 접속하여 확인",
+        "testStrategy": "1. Next.js 프로젝트 생성 검증:\n   - 프로젝트 디렉토리가 올바르게 생성되었는지 확인\n   - package.json 파일에 next, react, react-dom이 의존성으로 포함되어 있는지 확인\n   - TypeScript 설정이 올바르게 되어 있는지 확인 (tsconfig.json 파일 존재 여부)\n\n2. Tailwind CSS 설정 검증:\n   - tailwind.config.js 파일이 존재하고 올바르게 구성되어 있는지 확인\n   - postcss.config.js 파일이 존재하는지 확인\n   - globals.css 파일에 Tailwind 지시어(@tailwind)가 포함되어 있는지 확인\n   - 추가 플러그인이 설치되고 구성되었는지 확인\n\n3. 기본 페이지 구조 검증:\n   - src/app 디렉토리가 존재하는지 확인\n   - 필수 페이지(page.tsx, layout.tsx)가 생성되었는지 확인\n   - 추가 페이지(about/page.tsx, dashboard/page.tsx)가 생성되었는지 확인\n   - API 라우트 예시(api/route.ts)가 생성되었는지 확인\n\n4. 레이아웃 컴포넌트 검증:\n   - src/app/layout.tsx 파일이 존재하고 올바른 구조를 가지고 있는지 확인\n   - Header와 Footer 컴포넌트가 레이아웃에 포함되어 있는지 확인\n   - 메타데이터가 올바르게 설정되어 있는지 확인\n\n5. 공통 컴포넌트 검증:\n   - src/components 디렉토리가 존재하는지 확인\n   - Header.tsx와 Footer.tsx 파일이 생성되었는지 확인\n   - 각 컴포넌트가 올바르게 구현되었는지 확인\n\n6. 개발 서버 실행 테스트:\n   - `npm run dev` 명령어로 개발 서버가 오류 없이 실행되는지 확인\n   - 브라우저에서 http://localhost:3000 접속하여 홈페이지가 올바르게 렌더링되는지 확인\n   - 네비게이션 링크를 클릭하여 페이지 간 이동이 정상적으로 작동하는지 확인\n   - 모바일 및 데스크톱 뷰에서 반응형 디자인이 올바르게 적용되는지 확인\n   - 개발자 도구의 콘솔에 오류가 없는지 확인\n\n7. 빌드 테스트:\n   - `npm run build` 명령어로 프로젝트가 오류 없이 빌드되는지 확인\n   - 빌드 후 `npm start`로 프로덕션 모드에서 애플리케이션이 정상 작동하는지 확인",
+        "subtasks": []
+      }
+    ],
+    "metadata": {
+      "created": "2025-08-03T06:29:15.787Z",
+      "updated": "2025-08-03T07:17:12.645Z",
+      "description": "Tasks for master context"
+    }
+  }
+}
